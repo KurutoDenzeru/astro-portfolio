@@ -8,6 +8,7 @@ tags:
 - Typescript
 - Bun
 - Bash
+- Python
 - React
 - Shadcn/ui
 demoUrl: https://www.npmjs.com/package/@krtclcdy/tersio
