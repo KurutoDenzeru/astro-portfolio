@@ -2,7 +2,7 @@
 title: "Oatara - Private Meeting Recorder With On-Device ASR"
 summary: "🎙️ Private meeting recorder with on-device ASR, mic and system audio, and AI notes via ACP agents or local models. A Go shell built with Wails 3 hosts a React frontend; no bot joins the meeting and no audio leaves the machine."
 date: "Dec 06, 2026"
-draft: false
+draft: true
 tags:
 - Go
 - Wails
