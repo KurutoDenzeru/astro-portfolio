@@ -8,7 +8,7 @@ tags:
 - Typescript
 - Shadcn/ui
 - Tailwind
-demoUrl: https://chromi.vercel.app/
+demoUrl: https://chromie.netlify.app/
 repoUrl: https://github.com/KurutoDenzeru/Chromi
 coverAlt: 'Chromi - Color Palette Generator'
 ---

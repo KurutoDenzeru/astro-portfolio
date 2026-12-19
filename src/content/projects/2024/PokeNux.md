@@ -8,7 +8,7 @@ tags:
 - Typescript
 - Tailwind
 - Shadcn/ui
-demoUrl: https://pokenux.vercel.app
+demoUrl: https://pokenux.netlify.app
 repoUrl: https://github.com/KurutoDenzeru/PokeNux
 coverAlt: 'PokéNux - RESTful API Pokedex'
 ---

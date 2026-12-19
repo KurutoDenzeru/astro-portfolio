@@ -14,46 +14,6 @@ repoUrl: https://github.com/KurutoDenzeru/Oatara
 coverAlt: 'Oatara - Private Meeting Recorder With On-Device ASR'
 ---
 
----
-
-## 🥣 What this is
-
-Oatara is a local-first meeting notes app for macOS, Windows, and Linux. It listens to meetings and turns talk into notes, while everything stays on your machine: no bot joins your call, and no audio uploads anywhere.
-
-A recording opens two capture streams, your microphone and the meeting's system audio. Each stream is archived as FLAC while the talk runs, so a crash costs at most the unfinished tail frame. Speech recognition runs entirely on-device through sherpa-onnx and whisper.cpp. Speaker separation labels every turn, voiceprints recognize people you enrolled, and AI notes are written through an ACP agent or a local model.
-
-## ✨ Features
-
-- **Mic and system audio capture:** Two separate streams, archived as FLAC while you talk, with crash recovery that rebuilds the stream.
-- **On-device ASR:** Speech recognition through sherpa-onnx and whisper.cpp, with a downloadable ASR Market of open speech models.
-- **Speaker separation:** Your stream and theirs never mix during naming. Voiceprints recognize enrolled people, and taught names always win over automatic guesses.
-- **AI notes:** Notes are written through an ACP agent or a local model. Only the text you send to a cloud agent ever leaves your machine.
-- **Screen snapshots:** Snapshots stored as optimized WebP images inside meeting notes.
-- **Deep search:** Full-text search across titles, notes, and transcripts, with highlights.
-- **MCP server:** The app binary serves the library to MCP clients over stdio.
-- **Meeting detection:** Auto-detects browser meetings and auto-stops when the meeting ends or stays silent.
-
----
-
-## 🧱 Tech Stack
-
-- [Wails 3](https://wails.io): Desktop shell hosting the React frontend in the system webview.
-- [Go](https://go.dev): Backend, audio capture, ASR integration, and storage. Go 1.26.
-- [React](https://reactjs.org): Component-driven UI library, v19.
-- [TypeScript](https://www.typescriptlang.org): Static typing across the frontend, TypeScript 7.
-- [Vite](https://vitejs.dev): Frontend dev server and build tool, v8.
-- [Tailwind](https://tailwindcss.com): Utility-first styling system, v4.
-- [shadcn/ui](https://ui.shadcn.com): UI primitives and design tokens.
-- [SQLite](https://modernc.org/sqlite): Local storage through modernc/sqlite, a pure Go driver.
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx): On-device speech recognition runtime, patched in `third_party/sherpa-patched`.
-- [whisper.cpp](https://github.com/ggml-org/whisper.cpp): Whisper speech recognition, bound through Go, built by `scripts/build-whisper.sh`.
-- [ACP](https://agentclientprotocol.com): Agent Client Protocol for AI notes through local agents or models.
-- [i18next](https://www.i18next.com): Internationalization.
-- [oxlint / oxfmt](https://oxc.rs): Linting and formatting.
-- [Vitest](https://vitest.dev): Frontend test runner.
-
----
-
 ## ⚡ Getting Started
 
 Bun and Go are the whole toolchain. Wails uses the system webview, so there is no bundled browser.
