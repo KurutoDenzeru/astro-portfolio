@@ -139,5 +139,5 @@ export default function MarkdownEnhancer() {
     };
   }, []);
 
-  return null;
+  return <></>;
 }

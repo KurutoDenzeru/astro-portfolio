@@ -1,15 +1,14 @@
 import TagBadge from "@components/TagBadge";
-import type { ProjectEntryWithPreview } from "@lib/projectPreviews";
+import type { ProjectCardEntry } from "@lib/projectPreviews";
 import type { TagOption } from "@lib/simpleIconTags";
-import { formatDate } from "@lib/utils";
-import type { CollectionEntry } from "astro:content";
+import { formatDateRange } from "@lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Skeleton } from "@/components/ui/skeleton";
 
 type Props = {
-  entry: ProjectEntryWithPreview | CollectionEntry<"projects">;
+  entry: ProjectCardEntry;
   pill?: boolean;
   tagOptions?: TagOption[];
   truncateTags?: boolean;
@@ -17,11 +16,9 @@ type Props = {
 
 export default function ArrowCard({ entry, pill, tagOptions, truncateTags }: Props) {
   const [loaded, setLoaded] = useState(false);
-  const previewImage =
-    "previewImage" in entry.data ? entry.data.previewImage : entry.data.coverImage?.src;
+  const previewImage = entry.data.previewImage;
   const hasImage = Boolean(previewImage);
-  const isRemotePreview =
-    previewImage?.startsWith("http://") || previewImage?.startsWith("https://");
+  const isRemotePreview = previewImage.startsWith("http://") || previewImage.startsWith("https://");
   const imageSource = isRemotePreview ? "/placeholder.webp" : previewImage;
   const imgRef = useRef<HTMLImageElement | null>(null);
 
@@ -124,7 +121,7 @@ export default function ArrowCard({ entry, pill, tagOptions, truncateTags }: Pro
               </h3>
             </div>
             <time className="mt-1 block text-sm text-muted-foreground">
-              {formatDate(entry.data.date)}
+              {formatDateRange(entry.data.date, entry.data.dateEnd)}
             </time>
           </div>
 

@@ -1,7 +1,7 @@
 import ArrowCard from "@components/ArrowCard";
 import SearchBar from "@components/SearchBar";
 import TagBadge from "@components/TagBadge";
-import type { ProjectEntryWithPreview } from "@lib/projectPreviews";
+import type { ProjectCardEntry } from "@lib/projectPreviews";
 import type { TagOption } from "@lib/simpleIconTags";
 import { cn } from "@lib/utils";
 import Fuse from "fuse.js";
@@ -47,7 +47,7 @@ import {
 type Props = {
   entry_name: string;
   tags: TagOption[];
-  data: ProjectEntryWithPreview[];
+  data: ProjectCardEntry[];
 };
 
 function parseTagsFromURL(): Set<string> {
@@ -72,7 +72,7 @@ function parsePageFromURL(): number {
   return Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
 }
 
-function getProjectEntryKey(entry: ProjectEntryWithPreview): string {
+function getProjectEntryKey(entry: ProjectCardEntry): string {
   return entry.id ?? entry.data.title;
 }
 
@@ -81,7 +81,7 @@ export default function SearchCollection({ entry_name, data, tags }: Props) {
 
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Set<string>>(() => parseTagsFromURL());
-  const [collection, setCollection] = useState<ProjectEntryWithPreview[]>(data);
+  const [collection, setCollection] = useState<ProjectCardEntry[]>(data);
   const [descending, setDescending] = useState(false);
   const [pageSize, setPageSize] = useState<number>(10);
   const [currentPage, setCurrentPage] = useState<number>(() => parsePageFromURL());

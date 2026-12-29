@@ -41,23 +41,33 @@ type SearchProject = {
   id: string;
   summary: string;
   tags: string[];
-  tagOptions: TagOption[];
   title: string;
 };
 
-type Props = {
+type SearchData = {
   projects: SearchProject[];
+  tagOptions: TagOption[];
 };
 
 export const OPEN_GLOBAL_SEARCH_EVENT = "open-global-search";
 const MAX_PROJECT_RESULTS = 6;
 
+async function fetchSearchData(): Promise<SearchData> {
+  const response = await fetch("/search.json");
+  if (!response.ok) {
+    throw new Error(`Search data request failed: ${response.status}`);
+  }
+  return (await response.json()) as SearchData;
+}
+
 function ProjectResultItem({
   project,
   onSelect,
+  tagOptionsByLabel,
 }: {
   project: SearchProject;
   onSelect: (href: string) => void;
+  tagOptionsByLabel: Map<string, TagOption>;
 }) {
   return (
     <CommandItem
@@ -85,15 +95,15 @@ function ProjectResultItem({
         </span>
       </div>
       <p className="ml-9.5 text-xs leading-relaxed text-muted-foreground">{project.summary}</p>
-      {project.tagOptions.length > 0 && (
+      {project.tags.length > 0 && (
         <div className="ml-9.5 mt-2 flex flex-wrap gap-1.5">
-          {project.tagOptions.map((tag) => (
+          {project.tags.map((tag) => (
             <span
-              key={`${project.id}-${tag.label}`}
+              key={`${project.id}-${tag}`}
               className="inline-flex min-w-max px-2.5 py-1 rounded-md border border-border/50 bg-muted/30 transition-colors duration-200 hover:bg-muted/60"
             >
               <TagBadge
-                tag={tag}
+                tag={tagOptionsByLabel.get(tag) ?? { label: tag }}
                 className="text-[11px] whitespace-nowrap normal-case text-muted-foreground"
                 iconClassName="size-3.5"
                 labelClassName="text-[11px]"
@@ -106,12 +116,46 @@ function ProjectResultItem({
   );
 }
 
-export default function GlobalSearchDialog({ projects }: Props) {
-  const [open, setOpen] = useState(false);
+type Props = {
+  initialOpen?: boolean;
+};
+
+export default function GlobalSearchDialog({ initialOpen = false }: Props) {
+  const [open, setOpen] = useState(initialOpen);
   const [query, setQuery] = useState("");
   const [isMac, setIsMac] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [bookCallOpen, setBookCallOpen] = useState(false);
+  const [projects, setProjects] = useState<SearchProject[]>([]);
+  const [tagOptions, setTagOptions] = useState<TagOption[]>([]);
+  const [searchLoaded, setSearchLoaded] = useState(false);
+  const [searchError, setSearchError] = useState(false);
+
+  useEffect(() => {
+    if (!open || searchLoaded) return;
+
+    let cancelled = false;
+    setSearchError(false);
+    fetchSearchData()
+      .then((data) => {
+        if (cancelled) return;
+        setProjects(data.projects);
+        setTagOptions(data.tagOptions);
+        setSearchLoaded(true);
+      })
+      .catch(() => {
+        if (!cancelled) setSearchError(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [open, searchLoaded]);
+
+  const tagOptionsByLabel = useMemo(
+    () => new Map(tagOptions.map((tag) => [tag.label, tag])),
+    [tagOptions],
+  );
 
   const fuse = useMemo(
     () =>
@@ -281,9 +325,15 @@ export default function GlobalSearchDialog({ projects }: Props) {
                   <EmptyMedia variant="icon">
                     <SearchX className="size-6" />
                   </EmptyMedia>
-                  <EmptyTitle>No results found</EmptyTitle>
+                  <EmptyTitle>
+                    {!searchLoaded && !searchError ? "Loading..." : "No results found"}
+                  </EmptyTitle>
                   <EmptyDescription>
-                    Try adjusting your search to find what you're looking for.
+                    {searchError
+                      ? "Search data failed to load. Try again."
+                      : !searchLoaded
+                        ? "Fetching projects..."
+                        : "Try adjusting your search to find what you're looking for."}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -313,7 +363,12 @@ export default function GlobalSearchDialog({ projects }: Props) {
             <CommandSeparator className="mx-0 my-1" />
             <CommandGroup heading="Projects" className="p-2" aria-label="Project results">
               {results.map((project) => (
-                <ProjectResultItem key={project.id} project={project} onSelect={openProject} />
+                <ProjectResultItem
+                  key={project.id}
+                  project={project}
+                  onSelect={openProject}
+                  tagOptionsByLabel={tagOptionsByLabel}
+                />
               ))}
             </CommandGroup>
           </CommandList>

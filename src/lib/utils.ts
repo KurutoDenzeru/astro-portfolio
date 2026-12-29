@@ -13,6 +13,13 @@ export function formatDate(date: Date) {
   }).format(date);
 }
 
+export function formatDateRange(start: Date, end?: Date) {
+  const startLabel = formatDate(start);
+  if (!end) return startLabel;
+  const endLabel = formatDate(end);
+  return startLabel === endLabel ? startLabel : `${startLabel} — ${endLabel}`;
+}
+
 export function readingTime(html: string) {
   const textOnly = html.replace(/<[^>]+>/g, "");
   const wordCount = textOnly.split(/\s+/).length;

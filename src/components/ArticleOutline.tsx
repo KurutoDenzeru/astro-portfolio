@@ -40,6 +40,7 @@ function ArticleOutline({ headings }: Props) {
   const [query, setQuery] = useState("");
   const [activeSlug, setActiveSlug] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const listRef = useRef<HTMLUListElement | null>(null);
   const isOpenRef = useRef(false);
   const lastScrollY = useRef(0);
@@ -105,6 +106,10 @@ function ArticleOutline({ headings }: Props) {
 
     return visible;
   }, [entries, query]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined" || entries.length === 0) {
@@ -254,8 +259,8 @@ function ArticleOutline({ headings }: Props) {
     return () => window.cancelAnimationFrame(raf);
   }, [isOpen]);
 
-  if (entries.length === 0) {
-    return null;
+  if (entries.length === 0 || !mounted) {
+    return <></>;
   }
 
   const jumpTo = (slug: string) => {
@@ -293,74 +298,72 @@ function ArticleOutline({ headings }: Props) {
   return (
     <>
       {/* Rail pinned to the left gutter, only where it clears the article column */}
-      {typeof document !== "undefined" &&
-        createPortal(
-          <nav
-            aria-label="Contents"
-            className="fixed left-6 top-1/2 hidden max-h-[calc(100vh-9rem)] w-48 -translate-y-1/2 overflow-y-auto min-[1400px]:block"
-          >
-            <ul>{entries.map((entry) => renderLink(entry))}</ul>
-          </nav>,
-          document.body,
-        )}
+      {createPortal(
+        <nav
+          aria-label="Contents"
+          className="fixed left-6 top-1/2 hidden max-h-[calc(100vh-9rem)] w-48 -translate-y-1/2 overflow-y-auto min-[1400px]:block"
+        >
+          <ul>{entries.map((entry) => renderLink(entry))}</ul>
+        </nav>,
+        document.body,
+      )}
 
       {/* Drawer trigger: portalled, because transform ancestors break position: fixed */}
-      {typeof document !== "undefined" &&
-        createPortal(
-          <div className="min-[1400px]:hidden">
-            <Drawer
-              open={isOpen}
-              onOpenChange={setIsOpen}
-              shouldScaleBackground={false}
-              preventScrollRestoration
-            >
-              <DrawerTrigger asChild>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-lg"
-                  aria-label="Table of contents"
-                  className="fixed bottom-26 left-0 z-30 size-auto rounded-r-xl rounded-l-none border-l-0 border border-foreground/10 bg-background/70 px-2.5 py-3 text-foreground/80 backdrop-blur-xl saturate-150 md:bottom-8 dark:border-foreground/20 dark:bg-background/50 dark:text-white/80"
-                >
-                  <List className="size-4" strokeWidth={2} />
-                </Button>
-              </DrawerTrigger>
-              <DrawerContent>
-                <DrawerHeader className="border-b border-border pb-3 text-left dark:border-white/10">
-                  <DrawerTitle className="text-base">Contents</DrawerTitle>
-                </DrawerHeader>
+      {createPortal(
+        <div className="min-[1400px]:hidden">
+          <Drawer
+            open={isOpen}
+            onOpenChange={setIsOpen}
+            shouldScaleBackground={false}
+            preventScrollRestoration
+          >
+            <DrawerTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon-lg"
+                aria-label="Table of contents"
+                className="fixed bottom-26 left-0 z-30 size-auto rounded-r-xl rounded-l-none border-l-0 border border-foreground/10 bg-background/70 px-2.5 py-3 text-foreground/80 backdrop-blur-xl saturate-150 md:bottom-8 dark:border-foreground/20 dark:bg-background/50 dark:text-white/80"
+              >
+                <List className="size-4" strokeWidth={2} />
+              </Button>
+            </DrawerTrigger>
+            <DrawerContent>
+              <DrawerHeader className="border-b border-border pb-3 text-left dark:border-white/10">
+                <DrawerTitle className="text-base">Contents</DrawerTitle>
+              </DrawerHeader>
 
-                <div className="px-4 pt-3">
-                  <div className="relative">
-                    <Search
-                      className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
-                      strokeWidth={2}
-                      aria-hidden="true"
-                    />
-                    <Input
-                      type="search"
-                      value={query}
-                      onChange={(event) => setQuery(event.target.value)}
-                      placeholder="Filter headings"
-                      aria-label="Filter headings"
-                      className="pl-8"
-                    />
-                  </div>
+              <div className="px-4 pt-3">
+                <div className="relative">
+                  <Search
+                    className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <Input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Filter headings"
+                    aria-label="Filter headings"
+                    className="pl-8"
+                  />
                 </div>
+              </div>
 
-                <ul ref={listRef} className="overflow-y-auto px-3 py-3">
-                  {entries.flatMap((entry) =>
-                    visibleSlugs.has(entry.slug) ? [renderLink(entry, () => setIsOpen(false))] : [],
-                  )}
-                  {visibleSlugs.size === 0 ? (
-                    <li className="px-2 py-3 text-sm text-muted-foreground">No headings match.</li>
-                  ) : null}
-                </ul>
-              </DrawerContent>
-            </Drawer>
-          </div>,
-          document.body,
-        )}
+              <ul ref={listRef} className="overflow-y-auto px-3 py-3">
+                {entries.flatMap((entry) =>
+                  visibleSlugs.has(entry.slug) ? [renderLink(entry, () => setIsOpen(false))] : [],
+                )}
+                {visibleSlugs.size === 0 ? (
+                  <li className="px-2 py-3 text-sm text-muted-foreground">No headings match.</li>
+                ) : null}
+              </ul>
+            </DrawerContent>
+          </Drawer>
+        </div>,
+        document.body,
+      )}
     </>
   );
 }

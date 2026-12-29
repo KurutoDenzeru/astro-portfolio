@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import ArticleShareActions from "@components/ArticleShareActions";
 import TagBadge from "@components/TagBadge";
 import { buildTagOptions } from "@lib/simpleIconTags";
-import { formatDate, readingTime } from "@lib/utils";
+import { formatDateRange, readingTime } from "@lib/utils";
 import { ChevronLeft, Globe, LinkIcon } from "lucide-react";
 
 type Props = {
@@ -13,7 +13,7 @@ type Props = {
 
 const { entry } = Astro.props;
 const { collection, data, body = "" } = entry;
-const { title, summary, date, tags = [] } = data;
+const { title, summary, date, dateEnd, tags = [] } = data;
 const { shareUrl } = Astro.props;
 const tagOptions = collection === "projects" ? buildTagOptions(tags) : [];
 
@@ -37,7 +37,7 @@ const repoUrl = collection === "projects" ? data.repoUrl : null;
     </div>
   </a>
   <div class="flex items-center gap-2 mt-6 text-sm text-muted-foreground">
-    <span>{formatDate(date)}</span>
+    <span>{formatDateRange(date, dateEnd)}</span>
     <span aria-hidden="true">·</span>
     <span>{readingTime(body)}</span>
   </div>

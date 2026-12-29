@@ -13,11 +13,11 @@ import StackCard from "@components/StackCard.astro";
 import TwinklingStars from "@components/TwinklingStars.astro";
 import { SITE, SOCIALS } from "@consts";
 import PageLayout from "@layouts/PageLayout.astro";
-import { type ProjectEntryWithPreview, withProjectPreviews } from "@lib/projectPreviews";
+import { type ProjectCardEntry, withProjectPreviews } from "@lib/projectPreviews";
 import { buildTagOptions } from "@lib/simpleIconTags";
 import { FileText } from "lucide-react";
 
-const projects: ProjectEntryWithPreview[] = await withProjectPreviews(
+const projects: ProjectCardEntry[] = await withProjectPreviews(
   (await getCollection("projects"))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
     .slice(0, 4),

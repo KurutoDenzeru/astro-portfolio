@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import MarkdownEnhancer from "@components/MarkdownEnhancer";
 import ArticleBottomLayout from "@layouts/ArticleBottomLayout.astro";
 import ArticleTopLayout from "@layouts/ArticleTopLayout.astro";
 import BottomLayout from "@layouts/BottomLayout.astro";
@@ -46,4 +47,5 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
       <ArticleBottomLayout entry={project} />
     </div>
   </BottomLayout>
+  <MarkdownEnhancer client:idle />
 </PageLayout>

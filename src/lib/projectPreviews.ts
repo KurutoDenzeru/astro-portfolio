@@ -8,6 +8,18 @@ export type ProjectEntryWithPreview = Omit<ProjectEntry, "data"> & {
   };
 };
 
+type ProjectCardData = Pick<
+  ProjectEntry["data"],
+  "title" | "summary" | "date" | "dateEnd" | "tags" | "draft" | "coverAlt"
+> & {
+  previewImage: string;
+};
+
+export type ProjectCardEntry = {
+  id: string;
+  data: ProjectCardData;
+};
+
 const REQUEST_HEADERS = {
   "user-agent": "Mozilla/5.0 (compatible; AstroPortfolioBot/1.0; +https://kurtcalacday.vercel.app)",
   accept: "text/html,application/xhtml+xml,image/avif,image/webp,image/*,*/*;q=0.8",
@@ -140,6 +152,23 @@ export async function withProjectPreview(entry: ProjectEntry): Promise<ProjectEn
   };
 }
 
+async function toProjectCardEntry(entry: ProjectEntry): Promise<ProjectCardEntry> {
+  const previewImage = await resolveProjectPreview(entry);
+  return {
+    id: entry.id,
+    data: {
+      title: entry.data.title,
+      summary: entry.data.summary,
+      date: entry.data.date,
+      dateEnd: entry.data.dateEnd,
+      tags: entry.data.tags,
+      draft: entry.data.draft,
+      coverAlt: entry.data.coverAlt,
+      previewImage,
+    },
+  };
+}
+
 export function withProjectPreviews(entries: ProjectEntry[]) {
-  return Promise.all(entries.map((entry) => withProjectPreview(entry)));
+  return Promise.all(entries.map((entry) => toProjectCardEntry(entry)));
 }
