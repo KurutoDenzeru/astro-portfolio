@@ -8,7 +8,7 @@ tags:
 - Typescript
 - Tailwind
 - Shadcn/ui
-demoUrl: https://chain-paper.vercel.app
+demoUrl: https://chainpaper.netlify.app/
 repoUrl: https://github.com/KurutoDenzeru/ChainPaper
 coverAlt: 'ChainPaper - Trustless Whitepaper'
 ---
