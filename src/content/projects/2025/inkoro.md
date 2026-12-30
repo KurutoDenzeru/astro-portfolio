@@ -10,6 +10,7 @@ tags:
 - Shadcn/ui
 demoUrl: https://inkoro.vercel.app/
 repoUrl: https://github.com/KurutoDenzeru/Inkoro
+coverImageUrl: https://inkoro.vercel.app/OpenGraph.webp
 coverAlt: 'Inkoro - PDF Editor & Annotator'
 ---
 

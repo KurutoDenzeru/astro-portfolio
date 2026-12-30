@@ -10,6 +10,7 @@ tags:
 - Tailwind
 demoUrl: https://gdsc-uec.vercel.app/
 repoUrl: https://github.com/GDSC-UECAL/gdsc-uecal-website
+coverImageUrl: https://gdsc-uec.vercel.app/gdscwebsite.png
 coverAlt: 'GDSC UEC - Campus Organization Website'
 ---
 

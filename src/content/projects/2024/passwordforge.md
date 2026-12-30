@@ -10,6 +10,7 @@ tags:
 - Shadcn/ui
 demoUrl: https://password-forge.vercel.app/
 repoUrl: https://github.com/KurutoDenzeru/Password-Forge
+coverImageUrl: https://password-forge.vercel.app/OpenGraph.webp
 coverAlt: 'PasswordForge'
 ---
 

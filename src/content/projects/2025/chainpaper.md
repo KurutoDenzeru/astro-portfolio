@@ -10,6 +10,7 @@ tags:
 - Shadcn/ui
 demoUrl: https://chainpaper.netlify.app/
 repoUrl: https://github.com/KurutoDenzeru/ChainPaper
+coverImageUrl: https://chainpaper.netlify.app/OpenGraph.webp
 coverAlt: 'ChainPaper - Trustless Whitepaper'
 ---
 

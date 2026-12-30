@@ -12,6 +12,7 @@ tags:
 - Shadcn/ui
 demoUrl: https://kurtcalacday.vercel.app/
 repoUrl: https://github.com/KurutoDenzeru/astro-portfolio
+coverImageUrl: https://kurtcalacday.vercel.app/OpenGraph.png
 coverAlt: 'Personal Online Portfolio Website'
 ---
 

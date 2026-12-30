@@ -10,6 +10,7 @@ tags:
 - Typescript
 demoUrl: https://passlens.netlify.app/
 repoUrl: https://github.com/KurutoDenzeru/PassLens
+coverImageUrl: https://passlens.netlify.app/og.jpg
 coverAlt: 'PassLens - RouterPlus, Vercel vs OpenKodo Lite for DeepSeek'
 ---
 

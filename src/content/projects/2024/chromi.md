@@ -10,6 +10,7 @@ tags:
 - Tailwind
 demoUrl: https://chromie.netlify.app/
 repoUrl: https://github.com/KurutoDenzeru/Chromi
+coverImageUrl: https://chromie.netlify.app/OpenGraph.webp
 coverAlt: 'Chromi - Color Palette Generator'
 ---
 

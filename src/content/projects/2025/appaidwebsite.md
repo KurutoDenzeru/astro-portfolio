@@ -10,7 +10,8 @@ tags:
 - Shadcn/ui
 demoUrl: https://appaid.com/
 repoUrl: https://appaid.com/
-coverAlt: 'ChainPaper - Trustless Whitepaper'
+coverImageUrl: https://appaid.com/OpenGraph.webp
+coverAlt: 'AppAid LLC Company Website'
 ---
 
 ---

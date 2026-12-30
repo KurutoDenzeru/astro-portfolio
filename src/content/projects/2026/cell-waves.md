@@ -11,6 +11,7 @@ tags:
 - Shadcn/ui
 demoUrl: https://cell-waves.ca
 repoUrl: https://github.com/TowerFinder-Kurt-Access/cell-waves
+coverImageUrl: https://www.cell-waves.ca/OpenGraph.webp
 coverAlt: 'Cell Waves - Cell Tower Lease Experts'
 ---
 

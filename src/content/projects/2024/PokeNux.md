@@ -10,6 +10,7 @@ tags:
 - Shadcn/ui
 demoUrl: https://pokenux.netlify.app
 repoUrl: https://github.com/KurutoDenzeru/PokeNux
+coverImageUrl: https://pokenux.netlify.app/OpenGraph.webp
 coverAlt: 'PokéNux - RESTful API Pokedex'
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Terms of Use"
+description: "Terms of use for Kurt Calacday's portfolio, projects, and website content."
 date: "04/03/2026"
 ---
 

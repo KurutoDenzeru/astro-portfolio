@@ -1,5 +1,6 @@
 ---
 title: "Privacy Policy"
+description: "How Kurt Calacday handles analytics, cookies, and privacy choices on this portfolio."
 date: "09/13/2026"
 ---
 

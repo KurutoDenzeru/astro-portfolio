@@ -10,6 +10,7 @@ tags:
 - Shadcn/ui
 demoUrl: https://barcoda.vercel.app/
 repoUrl: https://github.com/KurutoDenzeru/barcoda
+coverImageUrl: https://barcoda.vercel.app/OpenGraph.webp
 coverAlt: ' 📊 Barcoda - Barcode + QR Generator & Code Scanner'
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Tersio - Token Saver & Usage Tracker"
-summary: "✂️ Token saver and usage tracker for coding agents: terse Caveman replies, compact RTK shell output, lean Ponytail code, pstack rigor, Headroom compression, and a local CodeGraph, all driven by one-command combos over a single shared extension tree."
+summary: "✂️ Token saver and usage tracker for coding agents. Caveman replies, compact RTK output, lean Ponytail code, Headroom compression, and a local CodeGraph."
 date: "Oct 07, 2026"
 draft: false
 tags:

@@ -11,6 +11,7 @@ tags:
 - Shadcn/ui
 demoUrl: https://hazr.vercel.app/
 repoUrl: https://github.com/KurutoDenzeru/Hazr
+coverImageUrl: https://hazr.vercel.app/OpenGraph.webp
 coverAlt: 'Hazr - Live Weather, Earthquakes, Air Quality, & Global Alerts'
 ---
 
