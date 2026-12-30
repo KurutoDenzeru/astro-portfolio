@@ -12,13 +12,14 @@ export default function StackIcon({ icon, className }: Props) {
   const isInvertedBrand =
     stackIcon.iconSlug === "nextdotjs" ||
     stackIcon.iconSlug === "shadcnui" ||
-    stackIcon.iconSlug === "tanstack";
+    stackIcon.iconSlug === "tanstack" ||
+    stackIcon.iconSlug === "expo";
 
   if (!customSpriteIcons.has(icon) && stackIcon.iconPath) {
     return (
       <svg
         aria-hidden
-        viewBox="0 0 24 24"
+        viewBox={stackIcon.iconViewBox ?? "0 0 24 24"}
         className={`${className ?? ""} ${isInvertedBrand ? "text-foreground" : ""}`.trim()}
         style={
           !isInvertedBrand && stackIcon.iconHex ? { color: `#${stackIcon.iconHex}` } : undefined

@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import type { ProjectEntryWithPreview } from "@lib/projectPreviews";
 
@@ -40,13 +41,26 @@ const next = items[(index + 1) % items.length];
     data-has-resolved-preview={shouldHideMarkdownCoverImage ? "true" : "false"}
   >
     {
-      articlePreviewImage && (
-        <img
-          src={articlePreviewImage}
+      entry.data.coverImage ? (
+        <Image
+          src={entry.data.coverImage}
           alt={entry.data.coverAlt}
+          widths={[640, 750, 1080]}
+          sizes="(min-width: 1024px) 984px, 100vw"
+          quality={75}
           class="mb-6 w-full rounded-xl border border-border object-cover"
           loading="eager"
         />
+      ) : (
+        articlePreviewImage && (
+          <img
+            src={articlePreviewImage}
+            alt={entry.data.coverAlt}
+            class="mb-6 w-full rounded-xl border border-border object-cover"
+            loading="eager"
+            decoding="async"
+          />
+        )
       )
     }
     <Content />

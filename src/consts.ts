@@ -7,7 +7,7 @@ import type { Links, Page, Site, Socials } from "./types";
 export const SITE: Site = {
   TITLE: "Kurt Calacday",
   DESCRIPTION:
-    "Portfolio of Kurt Calacday, a software engineer in the Philippines. Projects, work history, and full stack work built with Astro, React, TypeScript, and Tailwind.",
+    "Kurt Calacday is a senior software engineer in the Philippines. See full-stack projects, work history, and case studies in React, TypeScript, and Astro.",
   AUTHOR: "Kurt Calacday",
 };
 

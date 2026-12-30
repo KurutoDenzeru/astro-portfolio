@@ -28,6 +28,7 @@ const projects = defineCollection({
       demoUrl: z.string().optional(),
       repoUrl: z.string().optional(),
       coverImage: image().optional(),
+      coverImageUrl: z.string().url().optional(),
       coverAlt: z.string(),
     }),
 });
@@ -36,6 +37,7 @@ const legal = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/legal" }),
   schema: z.object({
     title: z.string(),
+    description: z.string().optional(),
     date: z.coerce.date(),
   }),
 });

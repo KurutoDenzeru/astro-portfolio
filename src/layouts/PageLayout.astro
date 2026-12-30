@@ -4,30 +4,81 @@ import BaseHead from "@components/BaseHead.astro";
 import ClientToaster from "@components/ClientToaster";
 import CookieConsent from "@components/CookieConsent";
 import Footer from "@components/Footer.astro";
-import GlobalSearchLauncher from "@components/GlobalSearchLauncher";
 import Header from "@components/Header.astro";
 import { SITE } from "@consts";
 
-const { title, description, image } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  ogType?: "website" | "article";
+}
+
+const { title, description, image, ogType = "website" } = Astro.props as Props;
+const brandedTitle = title.includes(SITE.TITLE) ? title : `${title} | ${SITE.TITLE}`;
+const pageTitle = brandedTitle.length <= 60 ? brandedTitle : title;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead
-      title={`${title} | ${SITE.TITLE}`}
-      description={description}
-      image={image}
-    />
+    <BaseHead title={pageTitle} description={description} image={image} ogType={ogType} />
   </head>
   <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:border focus:border-border focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:text-foreground"
+    >
+      Skip to content
+    </a>
     <Header />
-    <main>
+    <main id="main">
       <slot />
     </main>
     <Footer />
     <CookieConsent client:idle />
     <ClientToaster client:idle />
-    <GlobalSearchLauncher client:idle />
+    <div id="global-search-root"></div>
+    <script>
+      let searchMounted = false;
+      let searchOpening = false;
+
+      function cleanupSearchListeners() {
+        window.removeEventListener("open-global-search", openGlobalSearch);
+        window.removeEventListener("keydown", onGlobalSearchKeyDown);
+      }
+
+      async function openGlobalSearch() {
+        if (searchOpening || searchMounted) return;
+        searchOpening = true;
+
+        const root = document.getElementById("global-search-root");
+        if (!root) {
+          searchOpening = false;
+          return;
+        }
+
+        const [{ createRoot }, { createElement }, { default: GlobalSearchDialog }] =
+          await Promise.all([
+            import("react-dom/client"),
+            import("react"),
+            import("@components/GlobalSearchDialog"),
+          ]);
+
+        createRoot(root).render(createElement(GlobalSearchDialog, { initialOpen: true }));
+        searchMounted = true;
+        cleanupSearchListeners();
+      }
+
+      function onGlobalSearchKeyDown(event: KeyboardEvent) {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          void openGlobalSearch();
+        }
+      }
+
+      window.addEventListener("open-global-search", openGlobalSearch);
+      window.addEventListener("keydown", onGlobalSearchKeyDown);
+    </script>
   </body>
 </html>

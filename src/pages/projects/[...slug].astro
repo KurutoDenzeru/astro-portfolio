@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import MarkdownEnhancer from "@components/MarkdownEnhancer";
+import { SITE } from "@consts";
 import ArticleBottomLayout from "@layouts/ArticleBottomLayout.astro";
 import ArticleTopLayout from "@layouts/ArticleTopLayout.astro";
 import BottomLayout from "@layouts/BottomLayout.astro";
@@ -34,9 +35,45 @@ const { title, summary } = project.data;
 
 const ogImageUrl = project.data.previewImage ?? (await resolveProjectPreview(project));
 const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const personId = new URL("/#person", Astro.site).toString();
+const breadcrumbLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: Astro.site },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Projects",
+      item: new URL("/projects", Astro.site).toString(),
+    },
+    { "@type": "ListItem", position: 3, name: title, item: shareUrl },
+  ],
+});
+const projectLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: title,
+  description: summary,
+  url: shareUrl,
+  image: new URL(ogImageUrl, Astro.site).toString(),
+  dateCreated: project.data.date.toISOString(),
+  dateModified: (project.data.dateEnd ?? project.data.date).toISOString(),
+  keywords: project.data.tags.join(", "),
+  ...(project.data.repoUrl ? { codeRepository: project.data.repoUrl } : {}),
+  ...(project.data.demoUrl ? { sameAs: [project.data.demoUrl] } : {}),
+  author: {
+    "@type": "Person",
+    "@id": personId,
+    name: SITE.AUTHOR,
+    url: Astro.site,
+  },
+});
 ---
 
-<PageLayout title={title} description={summary} image={ogImageUrl}>
+<PageLayout title={title} description={summary} image={ogImageUrl} ogType="article">
+  <script type="application/ld+json" set:html={breadcrumbLd} />
+  <script type="application/ld+json" set:html={projectLd} />
   <TopLayout>
     <div class="animate">
       <ArticleTopLayout entry={project} shareUrl={shareUrl} />

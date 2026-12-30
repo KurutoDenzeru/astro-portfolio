@@ -21,11 +21,11 @@ export async function getStaticPaths() {
 // Get the requested legal doc
 type Props = CollectionEntry<"legal">;
 const doc = Astro.props;
-const { title, date } = doc.data;
+const { title, date, description } = doc.data;
 const { Content } = await render(doc);
 ---
 
-<PageLayout title={title} description={`${title} for ${SITE.TITLE}`}>
+<PageLayout title={title} description={description ?? `${title} for ${SITE.TITLE}`}>
   <TopLayout>
     <div class="animate space-y-3">
       <p class="text-xs font-medium uppercase tracking-widest text-accent">

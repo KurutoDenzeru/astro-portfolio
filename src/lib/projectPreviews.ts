@@ -130,6 +130,9 @@ export async function resolveProjectPreview(entry: ProjectEntry) {
   const localPreview = entry.data.coverImage?.src;
   if (localPreview) return localPreview;
 
+  const remotePreview = entry.data.coverImageUrl;
+  if (remotePreview) return remotePreview;
+
   const candidates = [entry.data.demoUrl, entry.data.repoUrl]
     .filter((url): url is string => typeof url === "string")
     .filter((url) => !isGitHubUrl(url));

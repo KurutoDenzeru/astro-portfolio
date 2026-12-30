@@ -1,6 +1,7 @@
 ---
 // Assets
 import "@/styles/global.css";
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import creative from "@assets/home/creative.webp";
 import freestyle from "@assets/home/freestyle.webp";
@@ -40,6 +41,7 @@ const stack = [
   { text: "Android", icon: "android", href: "https://developer.android.com/" },
   { text: "Godot", icon: "godotengine", href: "https://godotengine.org/" },
   { text: "React.js", icon: "react", href: "https://react.dev/" },
+  { text: "Expo", icon: "expo", href: "https://expo.dev/" },
   { text: "Next.js", icon: "next", href: "https://nextjs.org/" },
   { text: "TanStack", icon: "tanstack", href: "https://tanstack.com/" },
   { text: "Swift", icon: "swift", href: "https://www.swift.org/" },
@@ -51,7 +53,8 @@ const stack = [
   { text: "PHP", icon: "php", href: "https://www.php.net/" },
   { text: "Python", icon: "python", href: "https://www.python.org/" },
   { text: "Laravel", icon: "laravel", href: "https://laravel.com/" },
-  { text: "Go", icon: "go", href: "https://go.dev/" },
+  { text: "Golang", icon: "go", href: "https://go.dev/" },
+  { text: "Wails", icon: "wails", href: "https://wails.io/" },
   { text: "Tailwind", icon: "tailwind", href: "https://tailwindcss.com" },
   { text: "shadcn/ui", icon: "shadcn/ui", href: "https://ui.shadcn.com/" },
   { text: "Storybook", icon: "storybook", href: "https://storybook.js.org/" },
@@ -89,7 +92,10 @@ const desktopStackRows = chunkStack(stack, 2);
 const mobileStackRows = chunkStack(stack, 3);
 ---
 
-<PageLayout title="Software Engineer Portfolio" description={SITE.DESCRIPTION}>
+<PageLayout
+  title="Kurt Calacday | Software Engineer & Full-Stack Developer"
+  description={SITE.DESCRIPTION}
+>
 	<script is:inline src="/js/bg.js"></script>
 
 	<!-- Hero Section -->
@@ -162,10 +168,10 @@ const mobileStackRows = chunkStack(stack, 3);
 						class="animated text-5xl md:text-6xl lg:text-7xl font-bold uppercase text-foreground animate-pulse"
 					>
 						Kurt Calacday
+						<span class="mt-2 block text-sm md:text-base lg:text-lg font-medium normal-case tracking-normal opacity-75">
+							Senior Software Engineer / Full Stack Developer
+						</span>
 					</h1>
-					<p class="animated text-sm md:text-base lg:text-lg opacity-75">
-						Senior Software Engineer / Full Stack Developer
-					</p>
 					<div
 						id="ctaButtons"
 						class="animated flex flex-wrap gap-4 justify-center mt-5"
@@ -193,10 +199,11 @@ const mobileStackRows = chunkStack(stack, 3);
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-center">
           {/* Images — staggered overlap */}
           <div class="relative mx-auto lg:mx-0 w-full max-w-md">
-            <img
-              src={creative.src}
-              width={creative.width}
-              height={creative.height}
+            <Image
+              src={creative}
+              widths={[640, 750, 828]}
+              sizes="(min-width: 768px) 448px, calc(100vw - 40px)"
+              quality={75}
               loading="lazy"
               decoding="async"
               fetchpriority="low"
@@ -426,6 +433,11 @@ const mobileStackRows = chunkStack(stack, 3);
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .animate-pulse,
+    .animate-wave {
+      animation: none;
+    }
+
     .tech-marquee-track,
     .tech-marquee-track-reverse {
       animation: none;
