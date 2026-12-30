@@ -81,7 +81,7 @@
   --secondary: oklch(0.924 0.0135 97.45);
   --secondary-foreground: oklch(0.191 0.002 106.59);
   --muted: oklch(0.924 0.0135 97.45);
-  --muted-foreground: oklch(0.55 0.012 96);
+  --muted-foreground: oklch(0.45 0.012 96);
   --accent: oklch(0.672 0.1308 38.76);
   --accent-foreground: oklch(0.982 0.0054 95.1);
   --destructive: oklch(0.577 0.245 27.325);
@@ -255,83 +255,13 @@
     }
   }
 
-  /* Apple Liquid Glass Dock Effect (refined) */
-  .glass-dock {
-    @apply relative rounded-2xl;
-    @apply border border-foreground/10 dark:border-foreground/20;
-    @apply bg-background/70 dark:bg-background/50;
+  /* Lightweight translucent dock surface matching the cookie settings tab */
+  .dock-surface {
+    @apply relative border border-foreground/10 bg-background/70 shadow-sm dark:border-foreground/20 dark:bg-background/50;
     background-clip: padding-box;
-    isolation: isolate;
-    overflow: visible;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Top-edge sheen — gradient replaces box-shadow for glass highlight */
-  .glass-dock::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    z-index: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.35) 0%,
-      rgba(255, 255, 255, 0.08) 40%,
-      transparent 100%
-    );
-    mix-blend-mode: overlay;
-  }
-
-  /* Bottom depth — gradient replaces inset box-shadow */
-  .glass-dock::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    z-index: 0;
-    background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.06) 100%);
-  }
-
-  /* Ensure children sit above pseudo layers */
-  .glass-dock > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Apply blur + saturation where supported */
-  @supports ((-webkit-backdrop-filter: blur(6px)) or (backdrop-filter: blur(6px))) {
-    .glass-dock {
-      -webkit-backdrop-filter: blur(12px) saturate(150%);
-      backdrop-filter: blur(12px) saturate(150%);
-      background-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .dark .glass-dock {
-      background-color: rgba(0, 0, 0, 0.36);
-    }
-  }
-
-  /* Dark-mode: subtler sheen */
-  .dark .glass-dock::before {
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.02) 40%,
-      transparent 100%
-    );
-    mix-blend-mode: normal;
-  }
-
-  .dark .glass-dock::after {
-    background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.3) 100%);
-  }
-
-  /* Hover */
-  .glass-dock:hover {
-    @apply bg-background/80 dark:bg-background/60;
-    transform: translateY(-3px);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
   }
   /* Tooltips inside the dock should escape clipping and sit above pseudo-elements */
   .custom-tooltip-wrapper {
@@ -480,23 +410,21 @@
     }
   }
 
-  /* Radial gradient background utility */
-  .bg-gradient-radial {
-    background-image: radial-gradient(var(--tw-gradient-stops));
-  }
-
   /** styles for public /animation.js */
   .animate {
-    opacity: 0;
-    transform: translateY(50px);
-    transition:
-      opacity 1s ease,
-      transform 1s ease;
+    transform: translateY(24px);
+    transition: transform 0.6s ease;
   }
 
   .animate.show {
-    opacity: 1;
     transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate {
+      transform: none;
+      transition: none;
+    }
   }
 
   article img {

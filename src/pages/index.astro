@@ -148,7 +148,7 @@ const mobileStackRows = chunkStack(stack, 3);
 			<div class="relative w-full h-full flex items-center justify-center">
 				<div class="p-5 text-center">
 					<p
-						class="animated text-lg md:text-xl lg:text-2xl font-semibold opacity-75"
+						class="animated text-lg md:text-xl lg:text-2xl font-semibold"
 					>
 						Hey there
 						<span>
@@ -165,7 +165,7 @@ const mobileStackRows = chunkStack(stack, 3);
 						I am
 					</p>
 					<h1
-						class="animated text-5xl md:text-6xl lg:text-7xl font-bold uppercase text-foreground animate-pulse"
+						class="animated text-5xl md:text-6xl lg:text-7xl font-bold uppercase text-foreground"
 					>
 						Kurt Calacday
 						<span class="mt-2 block text-sm md:text-base lg:text-lg font-medium normal-case tracking-normal opacity-75">
@@ -179,7 +179,7 @@ const mobileStackRows = chunkStack(stack, 3);
 						<a
 							href="/Resume.pdf"
 							download="Resume.pdf"
-						class="group glass-dock flex items-center gap-2 py-2 px-4 rounded-lg truncate text-sm md:text-sm lg:text-base !bg-foreground !text-background hover:opacity-90 blend"
+						class="group dock-surface flex items-center gap-2 py-2 px-4 rounded-lg truncate text-sm md:text-sm lg:text-base !bg-foreground !text-background hover:opacity-90 blend"
 						>
 							<FileText size={16} strokeWidth={2} className="size-4 stroke-current" aria-hidden="true" />
 							<span>Check my resume</span>
@@ -327,7 +327,7 @@ const mobileStackRows = chunkStack(stack, 3);
               Recent projects
             </h2>
             <a href="/projects" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-foreground/25 dark:decoration-foreground/50 hover:decoration-foreground dark:hover:decoration-foreground text-foreground underline-offset-2 blend">
-              <span class="text-foreground/75 group-hover:text-foreground group-hover:dark:text-foreground blend">
+              <span class="text-foreground group-hover:text-foreground group-hover:dark:text-foreground blend">
                 All projects
               </span>
 
@@ -360,8 +360,8 @@ const mobileStackRows = chunkStack(stack, 3);
                 </span>
               </div>
               <div class="col-span-3 truncate">
-                <a href={social.HREF} target="_blank" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-foreground/25 dark:decoration-foreground/50 hover:decoration-foreground dark:hover:decoration-foreground text-foreground underline-offset-2 blend">
-                  <span class="text-foreground/75 group-hover:text-foreground group-hover:dark:text-foreground blend">
+                <a href={social.HREF} target="_blank" rel="noopener noreferrer" aria-label={`${social.NAME}: ${social.TEXT}`} class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-foreground/25 dark:decoration-foreground/50 hover:decoration-foreground dark:hover:decoration-foreground text-foreground underline-offset-2 blend">
+                  <span class="text-foreground group-hover:text-foreground group-hover:dark:text-foreground blend">
                     {social.TEXT}
                   </span>
                 </a>

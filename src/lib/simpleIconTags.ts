@@ -65,6 +65,7 @@ const tagAliases = new Map<string, string>([
   ["html", "html5"],
   ["ios", "apple"],
   ["itch.io", "itchdotio"],
+  ["macos", "apple"],
   ["next", "nextdotjs"],
   ["next.js", "nextdotjs"],
   ["node", "nodedotjs"],

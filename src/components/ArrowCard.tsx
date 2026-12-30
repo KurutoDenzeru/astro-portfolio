@@ -148,7 +148,7 @@ export default function ArrowCard({ entry, pill, tagOptions, truncateTags }: Pro
               className="inline-flex min-w-max px-2.5 py-1 rounded-md border border-border/50 bg-muted/30 transition-colors duration-200 hover:bg-muted/60"
             >
               <TagBadge
-                className="text-[11px] whitespace-nowrap normal-case text-foreground/75"
+                className="text-[11px] whitespace-nowrap normal-case text-foreground/90"
                 iconClassName="size-3.5"
                 labelClassName="text-[11px]"
                 tag={tagOptions?.find((option) => option.label === tag) ?? { label: tag }}
