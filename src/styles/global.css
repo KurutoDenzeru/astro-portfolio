@@ -263,6 +263,14 @@
       background-color 0.2s ease,
       border-color 0.2s ease;
   }
+
+  /* Blur only the nav dock so hero buttons do not add extra blur passes */
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .dock-blur {
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+  }
   /* Tooltips inside the dock should escape clipping and sit above pseudo-elements */
   .custom-tooltip-wrapper {
     overflow: visible;
