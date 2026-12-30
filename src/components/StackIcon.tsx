@@ -9,18 +9,22 @@ const customSpriteIcons = new Set(["figma", "firebase", "linux"]);
 
 export default function StackIcon({ icon, className }: Props) {
   const stackIcon = resolveTagOption(icon);
+  const isBun = stackIcon.iconSlug === "bun";
   const isInvertedBrand =
     stackIcon.iconSlug === "nextdotjs" ||
     stackIcon.iconSlug === "shadcnui" ||
     stackIcon.iconSlug === "tanstack" ||
-    stackIcon.iconSlug === "expo";
+    stackIcon.iconSlug === "expo" ||
+    isBun;
 
   if (!customSpriteIcons.has(icon) && stackIcon.iconPath) {
     return (
       <svg
         aria-hidden
         viewBox={stackIcon.iconViewBox ?? "0 0 24 24"}
-        className={`${className ?? ""} ${isInvertedBrand ? "text-foreground" : ""}`.trim()}
+        className={`${className ?? ""} ${
+          isBun ? "text-black dark:text-[#FBF0DF]" : isInvertedBrand ? "text-foreground" : ""
+        }`.trim()}
         style={
           !isInvertedBrand && stackIcon.iconHex ? { color: `#${stackIcon.iconHex}` } : undefined
         }
