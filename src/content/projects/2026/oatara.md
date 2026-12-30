@@ -6,9 +6,10 @@ draft: true
 tags:
 - Go
 - Wails
-- React
 - Typescript
 - AI
+- macOS
+- Linux
 coverImage: '@assets/Projects/2026/oatara.webp'
 repoUrl: https://github.com/KurutoDenzeru/Oatara
 coverAlt: 'Oatara - Private Meeting Recorder With On-Device ASR'
