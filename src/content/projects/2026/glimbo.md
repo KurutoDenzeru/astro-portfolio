@@ -6,7 +6,6 @@ draft: false
 tags:
 - Expo
 - React Native
-- Typescript
 - Android
 - iOS
 repoUrl: https://github.com/KurutoDenzeru/glimbo
