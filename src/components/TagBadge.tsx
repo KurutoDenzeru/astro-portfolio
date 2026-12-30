@@ -16,12 +16,14 @@ export function TagIcon({ tag, className }: { className?: string; tag: TagOption
     tag.iconSlug === "shadcnui" ||
     tag.iconSlug === "tanstack" ||
     tag.iconSlug === "rust" ||
-    tag.iconSlug === "bun";
+    tag.iconSlug === "bun" ||
+    tag.iconSlug === "expo" ||
+    tag.iconSlug === "apple";
 
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 24 24"
+      viewBox={tag.iconViewBox ?? "0 0 24 24"}
       className={cn(
         "size-3 shrink-0 align-middle",
         isInvertedBrand ? "text-foreground" : undefined,
